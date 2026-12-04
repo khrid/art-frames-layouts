@@ -22,7 +22,7 @@ test('a missing config.json applies the manifest defaults',async(t)=>{
 });
 
 test('saved values are cleaned and invalid ones fall back to defaults',()=>{
-  assert.deepEqual(weatherSettings({city:'  Boston,   MA ',units:'kelvin'}),{city:'Boston, MA',units:'fahrenheit'});
+  assert.deepEqual(weatherSettings({city:'  Boston,   MA ',units:'kelvin'}),{city:'Boston, MA',units:'celsius'});
   assert.equal(weatherSettings({units:'celsius'}).units,'celsius');
   assert.equal(weatherSettings({city:42}).city,'');
   assert.equal(weatherSettings({city:'x'.repeat(300)}).city.length,100);
@@ -35,5 +35,5 @@ test('show_art defaults on and turns off only for false; bad timezones fall back
   assert.deepEqual(displaySettings({}),{show_art:true});
   assert.deepEqual(displaySettings({display_settings:{show_art:false}}),{show_art:false});
   assert.equal(timezoneOr('Europe/Paris'),'Europe/Paris');
-  assert.equal(timezoneOr('Mars/Olympus'),'America/New_York');
+  assert.equal(timezoneOr('Mars/Olympus'),'Europe/Zurich');
 });

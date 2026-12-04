@@ -12,13 +12,13 @@
       "key": "city",
       "label": "Weather location",
       "type": "text",
-      "description": "City and state or country, for example Boston, MA. The layout needs a city to show the weather."
+      "description": "City and state or country, for example Martigny, CH. The layout needs a city to show the weather."
     },
     {
       "key": "units",
       "label": "Temperature units",
       "type": "choice",
-      "default": "fahrenheit",
+      "default": "celsius",
       "choices": [
         "fahrenheit",
         "celsius"

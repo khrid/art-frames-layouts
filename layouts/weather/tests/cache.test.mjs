@@ -14,7 +14,7 @@ const tempDir=async t=>{const directory=await fs.mkdtemp(path.join(os.tmpdir(),'
 const deferred=()=>{let resolve;const promise=new Promise(yes=>{resolve=yes;});return {promise,resolve};};
 
 test('the request needs a city and the host timezone',()=>{
-  assert.deepEqual(request,{key:JSON.stringify(['Boston, MA','fahrenheit','America/New_York']),city:'Boston, MA',units:'fahrenheit',timezone:'America/New_York'});
+  assert.deepEqual(request,{key:JSON.stringify(['Boston, MA','celsius','America/New_York']),city:'Boston, MA',units:'celsius',timezone:'America/New_York'});
   assert.equal(weatherRequest(weatherSettings({}),'America/New_York'),null);
   assert.equal(weatherRequest(weatherSettings({city:'Boston, MA'}),null),null,'Background refresh waits for a timezone');
 });

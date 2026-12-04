@@ -6,9 +6,9 @@ import {feedUrl,newsFeeds,editions,topics,maxTopics} from '../src/server/topics.
 const manifest=JSON.parse(await fs.readFile(new URL('../layout.json',import.meta.url),'utf8'));
 
 test('builds the three Google News URL forms on the fixed host',()=>{
-  assert.equal(feedUrl({topic:'Top stories'}),'https://news.google.com/rss?hl=en-US&gl=US&ceid=US%3Aen');
-  assert.equal(feedUrl({topic:'Technology'}),'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US%3Aen');
-  assert.equal(feedUrl({topic:'Sports',query:'  Red   Sox '}),'https://news.google.com/rss/search?q=Red+Sox&hl=en-US&gl=US&ceid=US%3Aen','Search wins over the topic');
+  assert.equal(feedUrl({topic:'Top stories'}),'https://news.google.com/rss?hl=fr-CH&gl=CH&ceid=CH%3Afr');
+  assert.equal(feedUrl({topic:'Technology'}),'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=fr-CH&gl=CH&ceid=CH%3Afr');
+  assert.equal(feedUrl({topic:'Sports',query:'  Red   Sox '}),'https://news.google.com/rss/search?q=Red+Sox&hl=fr-CH&gl=CH&ceid=CH%3Afr','Search wins over the topic');
   assert.equal(feedUrl({topic:'World'},'Mexico (Spanish)'),'https://news.google.com/rss/headlines/section/topic/WORLD?hl=es-419&gl=MX&ceid=MX%3Aes-419');
   for (const [name,section] of Object.entries(topics)) {
     const url=new URL(feedUrl({topic:name}));
@@ -22,7 +22,7 @@ test('search text cannot change the host, path or edition',()=>{
   assert.equal(url.hostname,'news.google.com');
   assert.equal(url.pathname,'/rss/search');
   assert.equal(url.searchParams.get('q'),'a&hl=xx#/../evil?');
-  assert.equal(url.searchParams.get('hl'),'en-US');
+  assert.equal(url.searchParams.get('hl'),'fr-CH');
   assert.equal(url.searchParams.getAll('hl').length,1);
   assert.equal(new URL(feedUrl({query:'x'.repeat(500)})).searchParams.get('q').length,100);
 });

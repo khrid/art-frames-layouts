@@ -15,7 +15,7 @@ export const weatherKey=(city,units,timezone)=>JSON.stringify([city,units,timezo
 
 async function locate(city) {
   return cached('city:'+city,3600,async()=>{
-    const params=new URLSearchParams({name:city.split(',')[0].trim(),count:'10',language:'en',format:'json'});
+    const params=new URLSearchParams({name:city.split(',')[0].trim(),count:'10',language:'fr',format:'json'});
     const result=JSON.parse(await fetchText(`https://${hosts.geocoding}/v1/search?`+params,[hosts.geocoding],1_000_000,{timeoutMs:10000}));
     const suffix=city.split(',')[1]?.trim();
     const code=suffix?.toUpperCase();
@@ -26,7 +26,7 @@ async function locate(city) {
     const fits=region=>item=>!region || [item.admin1,item.admin1_code,item.country,item.country_code].some(value=>value?.toLowerCase()===region);
     const match=regions.map(region=>places.find(fits(region))).find(Boolean);
     if (!match || !Number.isFinite(match.latitude) || !Number.isFinite(match.longitude)) throw new ProviderError('unknown-city');
-    return {latitude:match.latitude,longitude:match.longitude};
+    return {latitude:match.latitude,longitude:match.longitude,country:match.country_code || ''};
   },{failSeconds:300});
 }
 
@@ -46,17 +46,39 @@ export function pruneForecast(raw) {
   };
 }
 
-export function forecastUrl({latitude,longitude},{units,timezone}) {
+export function forecastUrl({latitude,longitude,country=''},{units,timezone,model=true}={}) {
   const params=new URLSearchParams({latitude:String(latitude),longitude:String(longitude),timezone,temperature_unit:units,forecast_days:String(forecastDays),
     current:'temperature_2m,apparent_temperature,weather_code,is_day',
     daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset',
     hourly:'temperature_2m,apparent_temperature,weather_code,precipitation_probability,is_day'});
+  // Fork: in Switzerland, MeteoSwiss ICON-CH (1 to 2 km) instead of Open-Meteo's best match.
+  if (model && country==='CH') params.set('models','meteoswiss_icon_seamless');
   return `https://${hosts.forecast}/v1/forecast?`+params;
 }
 
 export async function fetchForecast({city,units,timezone}) {
   const location=await locate(city);
-  return pruneForecast(JSON.parse(await fetchText(forecastUrl(location,{units,timezone}),[hosts.forecast],2_000_000,{timeoutMs:10000})));
+  const get=async model=>pruneForecast(JSON.parse(await fetchText(forecastUrl(location,{units,timezone,model}),[hosts.forecast],2_000_000,{timeoutMs:10000})));
+  const forecast=await get(true);
+  // Fork: MeteoSwiss covers about five days; fill the rest of the week from Open-Meteo's best match.
+  if (location.country==='CH' && forecast.daily.temperature_2m_max.some(value=>value==null)) {
+    try { fillGaps(forecast,await get(false)); } catch { /* keep the MeteoSwiss days */ }
+  }
+  return forecast;
+}
+
+export function fillGaps(forecast,other) {
+  for (const part of ['daily','hourly']) {
+    const times=forecast[part].time;
+    for (const [key,values] of Object.entries(forecast[part])) {
+      if (key==='time' || !Array.isArray(values)) continue;
+      values.forEach((value,index)=>{
+        const at=other[part].time.indexOf(times[index]);
+        if (value==null && at>=0 && other[part][key]?.[at]!=null) values[index]=other[part][key][at];
+      });
+    }
+  }
+  return forecast;
 }
 
 // WMO weather codes as words and an icon name. Finer than morning and news,

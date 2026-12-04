@@ -32,7 +32,7 @@ export function sampleForecast(now,timezone,{units='fahrenheit'}={}) {
 // marks one failed refresh. `failed` has no forecast and a failed first load.
 export function sampleCacheState(now,timezone,{stale=false,failed=false,config=sampleConfig}={}) {
   const at=now.valueOf()-(stale ? 3*3600000 : 6*60000);
-  const units=config.units==='celsius' ? 'celsius' : 'fahrenheit';
+  const units=config.units==='fahrenheit' ? 'fahrenheit' : 'celsius'; // fork: Celsius by default
   const weather={};
   if (config.city && failed) weather[weatherKey(config.city,units,timezone)]={at:null,value:null,failed_at:now.valueOf()-60000,failures:1,error:'network'};
   else if (config.city) weather[weatherKey(config.city,units,timezone)]={at,value:sampleForecast(now,timezone,{units}),failed_at:stale ? now.valueOf()-60000 : null,failures:stale ? 1 : 0,error:stale ? 'timeout' : null};

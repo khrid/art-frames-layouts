@@ -14,7 +14,7 @@
     "dev": "node dev.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "test": "npm run build && LAYOUT_LANGUAGE=en node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/node": "11.1.9",

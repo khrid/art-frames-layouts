@@ -29,9 +29,9 @@ test('a missing config.json applies the manifest defaults',async(t)=>{
 
 test('invalid saved values fall back to defaults',()=>{
   const settings=newsSettings({region:'Atlantis',headline_count:'40',units:'kelvin',city:'  Boston,   MA ',topics:'not a list'});
-  assert.equal(settings.region,'United States (English)');
+  assert.equal(settings.region,'Switzerland (French)'); // fork default
   assert.equal(settings.count,6);
-  assert.equal(settings.units,'fahrenheit');
+  assert.equal(settings.units,'celsius'); // fork default
   assert.equal(settings.city,'Boston, MA');
   assert.equal(settings.feeds.length,1);
   assert.equal(newsSettings({headline_count:'8',units:'celsius'}).count,8);

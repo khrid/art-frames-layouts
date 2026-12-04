@@ -1,4 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
+import { frenchResponse } from './lib/fr';
 import { photoService } from '#server/service.mjs';
 
 // Dev-only switches: ?preview=landscape|portrait|error|empty|missing&fit=cover|contain&caption=0&clock=1
@@ -22,5 +23,5 @@ export const onRequest = defineMiddleware(async (context, next) => {
   context.locals.view = result.view;
   const response = await next();
   response.headers.set('Cache-Control', 'no-store');
-  return response;
+  return frenchResponse(response); // fork: French screens
 });

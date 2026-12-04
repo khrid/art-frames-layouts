@@ -7,6 +7,6 @@
     "build": "npm --prefix layouts/morning run build",
     "test": "npm --prefix layouts/morning test",
     "validate": "node scripts/validate-catalog.mjs",
-    "test:scripts": "node --test scripts/*.test.mjs"
+    "test:scripts": "node --experimental-strip-types --test scripts/*.test.mjs"
   }
 }

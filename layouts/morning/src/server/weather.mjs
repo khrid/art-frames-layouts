@@ -53,12 +53,12 @@ export function weatherData(raw, day, clock, location, units) {
 
 export async function weather(settings, day, clock, timezone, {memory=weatherMemory}={}) {
   if (!settings.city) return null;
-  const units=settings.units || 'fahrenheit';
+  const units=settings.units==='fahrenheit' ? 'fahrenheit' : 'celsius'; // fork: Celsius by default
   const key=JSON.stringify([settings.city,units,timezone]);
   let raw;
   try {
     const location=await cached('city:'+settings.city,3600, async()=>{
-      const params=new URLSearchParams({name:settings.city.split(',')[0].trim(),count:'10',language:'en',format:'json'});
+      const params=new URLSearchParams({name:settings.city.split(',')[0].trim(),count:'10',language:'fr',format:'json'});
       const result=JSON.parse(await fetchText('https://geocoding-api.open-meteo.com/v1/search?'+params,['geocoding-api.open-meteo.com']));
       const states={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',DC:'District of Columbia'};
       const suffix=settings.city.split(',')[1]?.trim();
@@ -69,6 +69,8 @@ export async function weather(settings, day, clock, timezone, {memory=weatherMem
     },{failSeconds});
     const next=new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10);
     const params=new URLSearchParams({latitude:String(location.latitude),longitude:String(location.longitude),timezone,temperature_unit:units,daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset',current:'temperature_2m,relative_humidity_2m,weather_code',hourly:'precipitation_probability,rain,showers',start_date:day,end_date:next});
+    // Fork: in Switzerland, MeteoSwiss ICON-CH (1 to 2 km) instead of Open-Meteo's best match.
+    if (location.country_code==='CH') params.set('models','meteoswiss_icon_seamless');
     raw=await cached('weather:'+params,600,async()=>JSON.parse(await fetchText('https://api.open-meteo.com/v1/forecast?'+params,['api.open-meteo.com'])),{failSeconds});
   } catch(error) {
     // Daily values are indexed by date, so only reuse a forecast for the same day.
