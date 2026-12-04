@@ -40,7 +40,7 @@ const exact: Record<string, string> = {
   'Google News has no feed for this topic.': 'Google Actualités n’a pas de flux pour cette rubrique.', 'Google News moved this feed.': 'Google Actualités a déplacé ce flux.',
   'Google News resolved to a blocked address.': 'Google Actualités pointe vers une adresse bloquée.', 'The news service is unavailable.': 'Le service d’actualités est indisponible.',
   // Morning
-  Calendar: 'Agenda', Tasks: 'Tâches', 'No events scheduled.': 'Aucun événement prévu.', 'Loading calendar events…': 'Chargement des événements…',
+  Calendar: 'Agenda', Tasks: 'Tâches', 'Calendar downloads run in the background': 'Les téléchargements d’agenda se font en arrière-plan', 'No events scheduled.': 'Aucun événement prévu.', 'Loading calendar events…': 'Chargement des événements…',
   'Calendar data is unavailable.': 'Les données de l’agenda sont indisponibles.', 'Calendars aren’t connected.': 'Aucun agenda connecté.',
   'Check calendar access in this layout’s settings.': 'Vérifie l’accès à l’agenda dans les réglages de cette vue.',
   'Check the saved private iCal link.': 'Vérifie le lien iCal privé enregistré.', 'No response before the calendar timeout.': 'Pas de réponse avant le délai de l’agenda.',
