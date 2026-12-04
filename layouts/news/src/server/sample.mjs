@@ -36,7 +36,7 @@ export function sampleCacheState(now,timezone,{stale=false,config=sampleConfig}=
     feeds[feed.url]={at,value,failed_at:failed ? now.valueOf()-60000 : null,failures:failed ? 1 : 0,error:failed ? 'timeout' : null};
   });
   const weather={};
-  if (config.city) weather[weatherKey(config.city,config.units || 'fahrenheit',timezone)]={at,value:sampleForecast(now,timezone),failed_at:null,failures:0,error:null};
+  if (config.city) weather[weatherKey(config.city,config.units || 'celsius',timezone)]={at,value:sampleForecast(now,timezone),failed_at:null,failures:0,error:null};
   return {version:1,feeds,weather};
 }
 

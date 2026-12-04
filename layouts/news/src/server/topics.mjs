@@ -2,6 +2,8 @@
 // Only Latin-script editions: the bundled Inter font has no CJK, Arabic or
 // Cyrillic glyphs, and the TV renderer has no other fonts.
 export const editions={
+  // Fork: the Swiss French edition first, and the default.
+  'Switzerland (French)':{hl:'fr-CH',gl:'CH',ceid:'CH:fr',nation:'Suisse'},
   'United States (English)':{hl:'en-US',gl:'US',ceid:'US:en',nation:'U.S.'},
   'United Kingdom (English)':{hl:'en-GB',gl:'GB',ceid:'GB:en',nation:'U.K.'},
   'Canada (English)':{hl:'en-CA',gl:'CA',ceid:'CA:en',nation:'Canada'},
@@ -18,7 +20,7 @@ export const editions={
   'Netherlands (Dutch)':{hl:'nl',gl:'NL',ceid:'NL:nl',nation:'Netherlands'},
   'Brazil (Portuguese)':{hl:'pt-BR',gl:'BR',ceid:'BR:pt-419',nation:'Brazil'},
 };
-export const defaultEdition='United States (English)';
+export const defaultEdition='Switzerland (French)';
 
 // Topic choice values in layout.json, mapped to Google News section IDs.
 export const topics={

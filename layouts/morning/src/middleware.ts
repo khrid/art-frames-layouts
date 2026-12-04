@@ -1,4 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
+import { frenchResponse } from './lib/fr';
 import sample from './fixtures/sample.json';
 import busyAgenda from './fixtures/busy-agenda.json';
 import veryBusyAgenda from './fixtures/very-busy-agenda.json';
@@ -42,5 +43,5 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if(!import.meta.env.DEV && context.locals.snapshot?.planner?.plan?.calendar_syncing) return new Response(null,{status:202,headers:{'Retry-After':'2','Cache-Control':'no-store'}});
   const response=await next();
   response.headers.set('Cache-Control','no-store');
-  return response;
+  return frenchResponse(response); // fork: French screens
 });

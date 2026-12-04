@@ -10,6 +10,8 @@ RUN npm run build
 FROM node:24-slim
 # Host protocol name: keep 'dayframe' (see the host repo's names.py).
 ENV NODE_ENV=production ASTRO_TELEMETRY_DISABLED=1 DAYFRAME_SITE_CONFIG=/site-config/config.json DAYFRAME_SITE_STATE=/site-state
+# Fork: French screens. LAYOUT_LANGUAGE=en shows the upstream English.
+ENV LAYOUT_LANGUAGE=fr
 WORKDIR /website
 COPY --from=build /website/dist ./dist
 COPY --from=build /website/node_modules ./node_modules

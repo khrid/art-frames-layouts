@@ -1,4 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
+import { frenchResponse } from './lib/fr';
 import sample from './fixtures/sample.json';
 import { weatherPage } from '#server/page.mjs';
 import { readConfig } from '#server/settings.mjs';
@@ -35,5 +36,5 @@ export const onRequest = defineMiddleware(async (context, next) => {
   context.locals.page = page;
   const response = await next();
   response.headers.set('Cache-Control', 'no-store');
-  return response;
+  return frenchResponse(response); // fork: French screens
 });

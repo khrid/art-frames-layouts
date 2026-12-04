@@ -9,13 +9,13 @@ export const weatherKey=(city,units,timezone)=>JSON.stringify([city,units,timezo
 
 async function locate(city) {
   return cached('city:'+city,3600,async()=>{
-    const params=new URLSearchParams({name:city.split(',')[0].trim(),count:'10',language:'en',format:'json'});
+    const params=new URLSearchParams({name:city.split(',')[0].trim(),count:'10',language:'fr',format:'json'});
     const result=JSON.parse(await fetchText('https://geocoding-api.open-meteo.com/v1/search?'+params,['geocoding-api.open-meteo.com'],1_000_000,{timeoutMs:10000}));
     const suffix=city.split(',')[1]?.trim();
     const region=(states[suffix?.toUpperCase()] || suffix)?.toLowerCase();
     const match=(result.results || []).find(item=>!region || [item.admin1,item.admin1_code,item.country,item.country_code].some(value=>value?.toLowerCase()===region));
     if (!match || !Number.isFinite(match.latitude) || !Number.isFinite(match.longitude)) throw new Error('Location unavailable');
-    return {latitude:match.latitude,longitude:match.longitude};
+    return {latitude:match.latitude,longitude:match.longitude,country:match.country_code || ''};
   },{failSeconds:300});
 }
 
@@ -36,6 +36,8 @@ export async function fetchForecast({city,units,timezone}) {
   const location=await locate(city);
   const params=new URLSearchParams({latitude:String(location.latitude),longitude:String(location.longitude),timezone,temperature_unit:units,forecast_days:'2',
     current:'temperature_2m,weather_code',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',hourly:'temperature_2m,weather_code,precipitation_probability'});
+  // Fork: in Switzerland, MeteoSwiss ICON-CH (1 to 2 km) instead of Open-Meteo's best match.
+  if (location.country==='CH') params.set('models','meteoswiss_icon_seamless');
   return pruneForecast(JSON.parse(await fetchText('https://api.open-meteo.com/v1/forecast?'+params,['api.open-meteo.com'],2_000_000,{timeoutMs:10000})));
 }
 

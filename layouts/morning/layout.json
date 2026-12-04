@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "morning",
   "name": "Morning dashboard",
-  "description": "Your calendars and local weather over the day\u2019s selected artwork.",
+  "description": "Your calendars and local weather over the day’s selected artwork.",
   "entry": "index.html",
   "network": "bridge",
   "memory_mb": 512,
@@ -11,13 +11,13 @@
       "key": "city",
       "label": "Weather location",
       "type": "text",
-      "description": "City and state or country, for example Boston, MA. Leave blank to disable weather."
+      "description": "City and state or country, for example Martigny, CH. Leave blank to disable weather."
     },
     {
       "key": "units",
       "label": "Temperature units",
       "type": "choice",
-      "default": "fahrenheit",
+      "default": "celsius",
       "choices": [
         "fahrenheit",
         "celsius"
@@ -47,7 +47,7 @@
         "Hourly",
         "Every 15 minutes"
       ],
-      "description": "Daily sync runs at the time above. Screen renders reuse saved data. Calendar edits after a download appear at the next sync; restarting the layout reuses today\u2019s saved export."
+      "description": "Daily sync runs at the time above. Screen renders reuse saved data. Calendar edits after a download appear at the next sync; restarting the layout reuses today’s saved export."
     },
     {
       "key": "calendar_timeout",
@@ -79,7 +79,7 @@
           "key": "url",
           "label": "Private iCal link",
           "type": "secret",
-          "description": "Google Calendar \u2192 Settings \u2192 Integrate calendar \u2192 Secret address in iCal format. Leave blank after saving to keep the existing link."
+          "description": "Google Calendar → Settings → Integrate calendar → Secret address in iCal format. Leave blank after saving to keep the existing link."
         },
         {
           "key": "color",

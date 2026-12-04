@@ -12,9 +12,10 @@
       "key": "region",
       "label": "News edition",
       "type": "choice",
-      "default": "United States (English)",
+      "default": "Switzerland (French)",
       "description": "The Google News country and language for headlines and topics.",
       "choices": [
+        "Switzerland (French)",
         "United States (English)",
         "United Kingdom (English)",
         "Canada (English)",
@@ -81,13 +82,13 @@
       "key": "city",
       "label": "Weather location",
       "type": "text",
-      "description": "City and state or country, for example Boston, MA. Leave blank to hide the weather."
+      "description": "City and state or country, for example Martigny, CH. Leave blank to hide the weather."
     },
     {
       "key": "units",
       "label": "Temperature units",
       "type": "choice",
-      "default": "fahrenheit",
+      "default": "celsius",
       "choices": [
         "fahrenheit",
         "celsius"
