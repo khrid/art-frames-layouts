@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "media",
+  "name": "Médias",
+  "description": "Les derniers épisodes et films ajoutés par Sonarr et Radarr, avec leurs affiches, et ce qui sort ces prochains jours. Vue propre au fork : elle ne contacte que les adresses Sonarr et Radarr saisies ici.",
+  "entry": "index.html",
+  "network": "bridge",
+  "memory_mb": 384,
+  "artwork": true,
+  "settings": [
+    {
+      "key": "services",
+      "label": "Services",
+      "type": "list",
+      "item_label": "Service",
+      "max_items": 4,
+      "description": "Ajoute ton Sonarr et ton Radarr. L'adresse est celle que tu ouvres dans le navigateur, par exemple http://192.168.20.200:8989. La clé API se trouve dans Settings → General → Security.",
+      "fields": [
+        {"key": "kind", "label": "Type", "type": "choice", "default": "Sonarr", "choices": ["Sonarr", "Radarr"]},
+        {"key": "name", "label": "Nom (facultatif)", "type": "text", "description": "Pour distinguer deux instances, par exemple Sonarr 4K."},
+        {"key": "url", "label": "Adresse", "type": "text", "description": "Par exemple http://192.168.20.200:8989 ou http://nas.local:7878."},
+        {"key": "key", "label": "Clé API", "type": "secret", "description": "Settings → General → Security → API Key. Laisse vide après l'enregistrement pour garder la clé."}
+      ]
+    },
+    {
+      "key": "recent_count",
+      "label": "Derniers ajouts à afficher",
+      "type": "choice",
+      "default": "4",
+      "choices": ["2", "4", "6"]
+    },
+    {
+      "key": "upcoming_days",
+      "label": "Sorties à venir sur",
+      "type": "choice",
+      "default": "7",
+      "description": "Nombre de jours affichés dans « À venir ».",
+      "choices": ["3", "7", "14"]
+    }
+  ],
+  "display_settings": [
+    {
+      "key": "show_art",
+      "type": "boolean",
+      "default": false,
+      "label": "Afficher l'œuvre en fond (assombrie)",
+      "description": "Sinon, la vue s'affiche sur un fond sombre uni.",
+      "badge": "Œuvre en fond"
+    }
+  ]
+}

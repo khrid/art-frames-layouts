@@ -1,0 +1,68 @@
+---
+import Frame from '../layouts/Frame.astro';
+// The middleware builds the page model. Astro escapes all text; posters are data: URLs from the layout's own cache.
+const page = Astro.locals.page as Record<string, any>;
+const media = page.media;
+const initial = (title: string) => (title || '?').trim().charAt(0).toUpperCase();
+---
+<Frame title="Médias" serverRendered>
+<div id="screen" class:list={{ plain: !page.art }}>
+  {page.art && <img id="art" src={page.art.image} alt="" />}
+  <main id="content">
+    {media.message ? <section class="message"><p class="eyebrow">Médias</p><h1>{media.message.title}</h1><p>{media.message.detail}</p></section> : <>
+    <section class="recent">
+      <p class="eyebrow">Derniers ajouts</p>
+      {media.recent.length ? <ol class="posters">
+        {media.recent.map((item: any) => <li>
+          <div class="poster">{item.image ? <img src={item.image} alt="" /> : <span class="placeholder">{initial(item.title)}</span>}<span class:list={['badge', item.kind]}>{item.kind === 'movie' ? 'Film' : 'Série'}</span></div>
+          <p class="title">{item.title}</p>
+          <p class="detail">{item.detail}</p>
+          <p class="meta">{[item.age, item.quality].filter(Boolean).join(' · ')}</p>
+        </li>)}
+      </ol> : <p class="empty">Rien d’importé récemment.</p>}
+    </section>
+    <section class="upcoming">
+      <p class="eyebrow">À venir</p>
+      {media.upcoming.length ? <ol>
+        {media.upcoming.map((item: any) => <li>
+          <div class="thumb">{item.image ? <img src={item.image} alt="" /> : <span class="placeholder">{initial(item.title)}</span>}</div>
+          <div class="words"><p class="when">{item.when}{item.ready && <span class="ready"> · prêt</span>}</p><p class="title">{item.title}</p><p class="detail">{item.detail}</p></div>
+        </li>)}
+      </ol> : <p class="empty">Rien de prévu ces prochains jours.</p>}
+      {(media.errors.length > 0 || media.updated) && <p class="status">{[...media.errors, media.updated].filter(Boolean).join(' · ')}</p>}
+    </section>
+    </>}
+  </main>
+</div>
+</Frame>
+<style>
+  :global(body) { --u: min(1vw, calc(1vh * 16 / 9)); --ink: #f3f1ea; --muted: #c9c6bb; --accent: #e3c58a; --line: rgba(255,255,255,.18); background: #121416; color: var(--ink); display: grid; place-items: center; }
+  #screen { position: relative; width: calc(var(--u) * 100); height: calc(var(--u) * 56.25); overflow: hidden; background: radial-gradient(120% 90% at 20% 10%, #24282c 0%, #16181b 55%, #0e0f11 100%); }
+  #art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.35) blur(calc(var(--u) * .3)); transform: scale(1.03); }
+  #content { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr calc(var(--u) * 30); gap: calc(var(--u) * 3.5); padding: calc(var(--u) * 4) calc(var(--u) * 4.5); }
+  h1, p, ol { margin: 0; } ol { list-style: none; padding: 0; }
+  .eyebrow { font-size: calc(var(--u) * .95); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: calc(var(--u) * 1.4); }
+  .posters { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--u) * 1.8) calc(var(--u) * 2.4); }
+  .poster { position: relative; aspect-ratio: 2 / 3; height: calc(var(--u) * 13); border-radius: calc(var(--u) * .5); overflow: hidden; background: #2a2e33; box-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 1.4) rgba(0,0,0,.45); float: left; margin-right: calc(var(--u) * 1.2); }
+  .posters li { display: block; min-height: calc(var(--u) * 13); }
+  .poster img, .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .placeholder { display: grid; place-items: center; width: 100%; height: 100%; font-size: calc(var(--u) * 3.5); font-weight: 600; color: var(--muted); }
+  .badge { position: absolute; left: calc(var(--u) * .5); bottom: calc(var(--u) * .5); font-size: calc(var(--u) * .7); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: calc(var(--u) * .15) calc(var(--u) * .45); border-radius: calc(var(--u) * .3); background: rgba(14,15,17,.82); color: var(--accent); }
+  .posters .title { font-size: calc(var(--u) * 1.45); font-weight: 600; line-height: 1.2; margin-top: calc(var(--u) * .4); overflow-wrap: anywhere; }
+  .posters .detail { font-size: calc(var(--u) * 1.1); line-height: 1.3; color: var(--ink); margin-top: calc(var(--u) * .35); }
+  .posters .meta { font-size: calc(var(--u) * .95); color: var(--muted); margin-top: calc(var(--u) * .35); }
+  .upcoming { border-left: 1px solid var(--line); padding-left: calc(var(--u) * 3); }
+  .upcoming li { display: flex; gap: calc(var(--u) * 1.1); align-items: center; padding: calc(var(--u) * .75) 0; border-top: 1px solid var(--line); }
+  .thumb { flex: 0 0 auto; width: calc(var(--u) * 3.6); aspect-ratio: 2 / 3; border-radius: calc(var(--u) * .3); overflow: hidden; background: #2a2e33; }
+  .thumb .placeholder { font-size: calc(var(--u) * 1.5); }
+  .words { min-width: 0; }
+  .when { font-size: calc(var(--u) * .95); font-weight: 600; color: var(--accent); }
+  .ready { color: #9ed39b; }
+  .upcoming .title { font-size: calc(var(--u) * 1.3); font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .upcoming .detail { font-size: calc(var(--u) * 1); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty { font-size: calc(var(--u) * 1.3); color: var(--muted); }
+  .status { margin-top: calc(var(--u) * 1.2); font-size: calc(var(--u) * .9); color: var(--muted); }
+  .message { grid-column: 1 / -1; align-self: center; max-width: calc(var(--u) * 60); }
+  .message h1 { font-size: calc(var(--u) * 3); font-weight: 600; }
+  .message p:last-child { font-size: calc(var(--u) * 1.4); color: var(--muted); margin-top: calc(var(--u) * 1); }
+</style>

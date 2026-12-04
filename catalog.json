@@ -21,6 +21,11 @@
       "id": "weather",
       "name": "Weather",
       "path": "layouts/weather"
+    },
+    {
+      "id": "media",
+      "name": "Médias",
+      "path": "layouts/media"
     }
   ]
 }
