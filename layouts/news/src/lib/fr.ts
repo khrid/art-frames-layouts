@@ -88,6 +88,11 @@ const patterns: Array<[string, string]> = [
   ['{a}, {b}', '{a}, {b}'],
 ];
 
+// Shorter words where a column is narrow, by the class of the element that holds the text.
+const byClass: Record<string, Record<string, string>> = {
+  'week-name': { Today: 'Auj.' },
+};
+
 const SPACE = /\s+/g;
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const compiled = patterns.map(([source, target]) => {
@@ -156,17 +161,25 @@ const encode = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
 const TOKENS = /(<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\2\s*>|<[^>]+>)/gi;
 
 export function translateHtml(html: string): string {
-  let out = '', last = 0;
+  let out = '', last = 0, classes: string[] = [];
+  const text = (raw: string) => {
+    const plain = decode(raw);
+    const short = classes.map(name => byClass[name]?.[plain.trim()]).find(Boolean);
+    const next = short ? plain.replace(plain.trim(), short) : t(plain);
+    return next === plain ? raw : encode(next);
+  };
   for (const m of html.matchAll(TOKENS)) {
     const between = html.slice(last, m.index);
-    if (between) { const plain = decode(between); const next = t(plain); out += next === plain ? between : encode(next); }
+    if (between) out += text(between);
     let token = m[0];
+    // The classes of the last opened element, for byClass.
+    if (/^<[a-z]/i.test(token)) classes = (/\sclass="([^"]*)"/.exec(token)?.[1] || '').split(/\s+/).filter(Boolean);
     if (/^<html\b/i.test(token)) token = token.replace(/lang="[^"]*"/, 'lang="fr"');
     out += token;
     last = m.index! + m[0].length;
   }
   const rest = html.slice(last);
-  if (rest) { const plain = decode(rest); const next = t(plain); out += next === plain ? rest : encode(next); }
+  if (rest) out += text(rest);
   return out;
 }
 

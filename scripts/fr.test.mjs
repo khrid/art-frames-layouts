@@ -38,3 +38,8 @@ test('HTML: text nodes are translated and escaped, scripts are not touched', () 
   assert.match(out, /<p>Aujourd’hui<\/p>/);
   assert.match(out, /<p>&lt;b&gt;Evil&lt;\/b&gt; · il y a 5 min<\/p>/);
 });
+
+test('a narrow column gets the short word', () => {
+  const out = translateHtml('<li class="today"><span class="week-name" data-x>Today</span><span>Today</span></li>');
+  assert.match(out, /<span class="week-name" data-x>Auj\.<\/span><span>Aujourd’hui<\/span>/);
+});
