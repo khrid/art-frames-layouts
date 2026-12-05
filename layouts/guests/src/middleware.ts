@@ -4,7 +4,7 @@ import sample from './fixtures/sample.json';
 import { guestPage } from '#server/page.mjs';
 import { readConfig } from '#server/settings.mjs';
 
-const sampleConfig = { title: 'Bienvenue chez nous', message: 'Fais comme chez toi !', ssid: 'Crittin-Invites', password: 'soleil-du-valais', security: 'WPA/WPA2/WPA3' };
+const sampleConfig = { title: 'Bienvenue chez nous', message: 'Fais comme chez toi !', ssid: 'Wi-Fi invites', password: 'EXEMPLE', security: 'WPA/WPA2/WPA3' };
 
 // Production renders the host's snapshot with the saved settings. Development can add ?data=sample.
 export const onRequest = defineMiddleware(async (context, next) => {
