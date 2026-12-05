@@ -33,7 +33,8 @@ const COLOR = /^#[0-9a-fA-F]{6}$/;
 const CLOCK = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const TYPES = ['text', 'secret', 'choice', 'time', 'checkbox', 'color', 'list'];
 
-const MANIFEST_FIELDS = ['schema_version', 'id', 'name', 'description', 'entry', 'network', 'memory_mb', 'artwork', 'settings', 'display_settings'];
+// Fork: check (a connection test the host's layout page offers, GET /__check).
+const MANIFEST_FIELDS = ['schema_version', 'id', 'name', 'description', 'entry', 'network', 'memory_mb', 'artwork', 'check', 'settings', 'display_settings'];
 const SETTING_FIELDS = ['key', 'label', 'type', 'description', 'default', 'choices', 'fields', 'max_items', 'item_label', 'legacy_items'];
 const DISPLAY_SETTING_FIELDS = ['key', 'type', 'label', 'description', 'default', 'badge'];
 const LEGACY_FIELDS = ['id', 'values', 'copy_from'];
@@ -246,6 +247,9 @@ export function validateManifest(manifest, where = 'layout.json') {
   }
   if (manifest.memory_mb !== undefined && (!isInt(manifest.memory_mb) || manifest.memory_mb < 128 || manifest.memory_mb > 1024)) {
     errors.push(`${where}.memory_mb: must be an integer from 128 to 1024`);
+  }
+  if (manifest.check !== undefined && typeof manifest.check !== 'boolean') {
+    errors.push(`${where}.check: must be true or false`);
   }
   if (manifest.artwork !== undefined && typeof manifest.artwork !== 'boolean') {
     errors.push(`${where}.artwork: must be true or false`);

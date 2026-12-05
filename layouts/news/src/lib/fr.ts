@@ -91,6 +91,8 @@ const patterns: Array<[string, string]> = [
 // Shorter words where a column is narrow, by the class of the element that holds the text.
 const byClass: Record<string, Record<string, string>> = {
   'week-name': { Today: 'Auj.' },
+  // Morning: the time column of an event is as narrow as "All day".
+  'range-start': { 'All day': 'Journée' },
 };
 
 const SPACE = /\s+/g;

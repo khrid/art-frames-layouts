@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {fetchMedia,sonarrRecent,radarrUpcoming} from '../src/server/arr.mjs';
+import {fetchMedia,sonarrRecent,radarrUpcoming,checkServices} from '../src/server/arr.mjs';
 import {mediaSettings,baseUrl} from '../src/server/settings.mjs';
 import {buildMedia,when} from '../src/server/page.mjs';
 
@@ -48,4 +48,22 @@ test('the page says what to set up, and lists items with French dates',()=>{
   assert.equal(when('2026-12-04T20:00:00Z',now,'Europe/Zurich'),'Aujourd’hui 21:00');
   assert.equal(when('2026-12-05T05:00:00Z',now,'Europe/Zurich'),'Demain 06:00');
   assert.match(when('2026-12-09T19:00:00Z',now,'Europe/Zurich'),/^Mercredi 9 déc/);
+});
+
+test('the connection test says what is wrong with each service',async()=>{
+  const config={services:[
+    {id:'s',kind:'Sonarr',url:'http://nas:8989',key:KEY},
+    {id:'r',kind:'Radarr',url:'http://nas:8989',key:KEY},
+    {id:'x',kind:'Radarr',name:'Radarr 4K',url:'http://nas:7879',key:'short'},
+    {id:'b',kind:'Sonarr',name:'Vieux',url:'http://nas:9000',key:KEY},
+  ]};
+  const results=await checkServices(config,mediaSettings(config),{fetchJson:async(base)=>{
+    if (base.endsWith(':9000')) throw Object.assign(new Error('x'),{code:'unauthorized'});
+    return {appName:'Sonarr',version:'4.0.10.2544'};
+  }});
+  assert.deepEqual(results.map(item=>[item.name,item.ok]),[['Sonarr',true],['Radarr',false],['Radarr 4K',false],['Vieux',false]]);
+  assert.match(results[0].detail,/version 4\.0\.10/);
+  assert.match(results[1].detail,/est un Sonarr, pas un Radarr/);
+  assert.match(results[2].detail,/incomplet/);
+  assert.match(results[3].detail,/clé API refusée/);
 });

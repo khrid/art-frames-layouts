@@ -25,8 +25,8 @@ export function request(base,apiKey,path,{limit=5_000_000,timeoutMs=10000,accept
   });
 }
 
-export async function json(base,apiKey,path) {
-  const {body}=await request(base,apiKey,path);
+export async function json(base,apiKey,path,options={}) {
+  const {body}=await request(base,apiKey,path,options);
   try { return JSON.parse(body.toString('utf8')); } catch { throw new ArrError('invalid'); }
 }
 
@@ -107,4 +107,26 @@ export async function fetchMedia(settings,{now=new Date(),fetchJson=json,fetchPo
   }
   await Promise.all([...wanted].map(async([key,[service,id]])=>{ const image=await fetchPoster(service.url,service.key,id); if (image) result.posters[key]=image; }));
   return result;
+}
+
+const checkWords={
+  unauthorized:'clé API refusée',timeout:'pas de réponse dans les 8 secondes',network:'injoignable (adresse ou port faux, ou service arrêté)',
+  http:'le service a répondu par une erreur',redirect:'redirection refusée : utilise l’adresse finale',invalid:'réponse illisible : est-ce bien Sonarr ou Radarr ?','too-large':'réponse trop grande',
+};
+// The Test button of the layout page: one line per service, with the saved settings.
+export async function checkServices(config,settings,{fetchJson=json,serviceOf=()=>null}={}) {
+  const rows=Array.isArray(config.services) ? config.services.slice(0,4) : [];
+  // In parallel, 8 seconds each: the host waits 20 seconds for the whole answer.
+  return Promise.all(rows.map(async row=>{
+    const name=(typeof row?.name==='string' && row.name.trim()) || row?.kind || 'Service';
+    const service=settings.services.find(item=>item.id===row?.id) || serviceOf(row);
+    if (!service) return {name,ok:false,detail:'réglage incomplet : type, adresse (http://…) et clé API de 32 caractères'};
+    try {
+      const status=await fetchJson(service.url,service.key,'/api/v3/system/status',{timeoutMs:8000,limit:200_000});
+      const app=typeof status?.appName==='string' ? status.appName : '';
+      const expected=service.kind==='sonarr' ? 'Sonarr' : 'Radarr';
+      if (app && app!==expected) return {name,ok:false,detail:`cette adresse est un ${app}, pas un ${expected}`};
+      return {name,ok:true,detail:`connecté${status?.version ? `, version ${String(status.version).slice(0,20)}` : ''}`};
+    } catch (error) { return {name,ok:false,detail:checkWords[error?.code] || 'injoignable'}; }
+  }));
 }

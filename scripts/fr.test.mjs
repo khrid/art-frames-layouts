@@ -43,3 +43,7 @@ test('a narrow column gets the short word', () => {
   const out = translateHtml('<li class="today"><span class="week-name" data-x>Today</span><span>Today</span></li>');
   assert.match(out, /<span class="week-name" data-x>Auj\.<\/span><span>Aujourd’hui<\/span>/);
 });
+
+test('an all-day event keeps a short word in the time column', () => {
+  assert.match(translateHtml('<div class="event-time"><span class="range-start">All day</span></div>'), />Journée</);
+});

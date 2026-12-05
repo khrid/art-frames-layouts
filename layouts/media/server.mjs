@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { handler } from './dist/server/entry.mjs';
 // The built entry imports src/server unbundled, so this is the render's cache instance.
 import {startMediaRefresh} from './src/server/cache.mjs';
+import {checkServices} from './src/server/arr.mjs';
+import {readConfig, mediaSettings} from './src/server/settings.mjs';
 
 const root = await fs.realpath(fileURLToPath(new URL('./dist/client', import.meta.url)));
 // Host protocol name: keep 'dayframe' (see the host repo's names.py).
@@ -36,6 +38,12 @@ const server = http.createServer(async (req, res) => {
       delete req.headers['content-type'];
       delete req.headers['transfer-encoding'];
       await handler(req, res, () => res.writeHead(404).end(), { snapshot });
+    } else if (req.method === 'GET' && route === '/__check') {
+      // Fork: the host's "Test the connections" button, with the saved settings.
+      const config = await readConfig();
+      const results = await checkServices(config, mediaSettings(config), { serviceOf: row => mediaSettings({ services: [row] }).services[0] || null });
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ results }));
     } else if (req.method === 'GET') {
       if (route.split('/').some(part => part.startsWith('.'))) throw new Error('Hidden path');
       const candidate = await fs.realpath(path.resolve(root, '.' + route));
