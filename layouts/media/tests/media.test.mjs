@@ -11,7 +11,7 @@ test('settings keep only complete services, with safe addresses',()=>{
     {id:'a',kind:'Sonarr',url:'http://192.168.20.200:8989/',key:KEY},
     {id:'b',kind:'Radarr',url:'http://user:pw@nas:7878',key:KEY},
     {id:'c',kind:'Radarr',url:'http://nas:7878',key:''},
-    {id:'d',kind:'Plex',url:'http://nas:32400',key:KEY},
+    {id:'d',kind:'Jellyfin',url:'http://nas:8096',key:KEY},
   ]});
   assert.deepEqual(settings.services.map(item=>[item.id,item.kind,item.url]),[['a','sonarr','http://192.168.20.200:8989']]);
   assert.equal(settings.count,4);
@@ -66,4 +66,30 @@ test('the connection test says what is wrong with each service',async()=>{
   assert.match(results[1].detail,/est un Sonarr, pas un Radarr/);
   assert.match(results[2].detail,/incomplet/);
   assert.match(results[3].detail,/clé API refusée/);
+});
+
+test('Plex adds recent items and what is playing; SABnzbd its queue; duplicates show once',async()=>{
+  const settings=mediaSettings({services:[
+    {id:'s',kind:'Sonarr',url:'http://nas:8989',key:KEY},
+    {id:'p',kind:'Plex',url:'http://nas:32400',key:'abcDEF-123_xyz'},
+    {id:'z',kind:'SABnzbd',url:'http://nas:8080',key:KEY},
+  ]});
+  assert.deepEqual(settings.services.map(item=>item.kind),['sonarr','plex','sabnzbd']);
+  const calls=[];
+  const value=await fetchMedia(settings,{now:new Date('2026-12-04T18:00:00Z'),
+    fetchJson:async(base,key,path,options={})=>{
+      calls.push([base,path,options.header]);
+      if (base.endsWith(':8989')) return path.includes('/history') ? {records:[{date:'2026-12-04T17:00:00Z',series:{id:1,title:'Severance'},episode:{seasonNumber:2,episodeNumber:10}}]} : [];
+      if (path.startsWith('/library/recentlyAdded')) return {MediaContainer:{Metadata:[
+        {type:'episode',grandparentTitle:'Severance',parentIndex:2,index:10,addedAt:1764867000,grandparentThumb:'/library/metadata/9/thumb/1'},
+        {type:'movie',title:'Dune',year:2024,addedAt:1764860000,thumb:'/library/metadata/7/thumb/2'}]}};
+      if (path==='/status/sessions') return {MediaContainer:{Metadata:[{type:'movie',title:'Dune',User:{title:'Emily'},viewOffset:30,duration:100,Player:{state:'playing'}}]}};
+      return {queue:{speed:'92.4 M',slots:[{filename:'The.Bear.S04E02',percentage:'63',timeleft:'0:00:41'}]}};
+    },
+    fetchPoster:async()=>null});
+  assert.deepEqual(value.recent.map(item=>[item.title,item.source]),[['Severance','s'],['Dune','p']]);
+  assert.deepEqual(value.playing.map(item=>[item.title,item.who,item.percent]),[['Dune','Emily',30]]);
+  assert.equal(value.downloads[0].items[0].percent,63);
+  assert.ok(calls.some(([base,path,header])=>base.endsWith(':32400') && header==='X-Plex-Token'));
+  assert.ok(calls.some(([base,path,header])=>base.endsWith(':8080') && header===null && path.includes('apikey=')));
 });

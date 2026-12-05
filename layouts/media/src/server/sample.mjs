@@ -19,6 +19,8 @@ export function sampleValue(now) {
       {kind:'episode',source:'sonarr',poster:7,title:'Pluribus',detail:'S01E06',at:at(26),ready:false},
       {kind:'movie',source:'radarr',poster:8,title:'Avatar : De feu et de cendres',detail:'Au cinéma',at:at(120),ready:false},
     ],
+    playing:[{title:'Slow Horses S05E02',who:'Emily',percent:42,paused:false,source:'Plex'}],
+    downloads:[{source:'SABnzbd',speed:'92.4 M',paused:false,items:[{title:'The.Bear.S04E02.1080p.WEB.h264',percent:63,left:'0:00:41'}]}],
     errors:{},posters:{},
   };
 }

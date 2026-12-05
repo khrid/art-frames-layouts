@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "media",
   "name": "Médias",
-  "description": "Les derniers épisodes et films ajoutés par Sonarr et Radarr, avec leurs affiches, et ce qui sort ces prochains jours. Vue propre au fork : elle ne contacte que les adresses Sonarr et Radarr saisies ici.",
+  "description": "Les derniers épisodes et films ajoutés (Sonarr, Radarr, Plex), ce qui sort ces prochains jours, et ce qui joue ou se télécharge en ce moment (Plex, SABnzbd). Vue propre au fork : elle ne contacte que les adresses saisies ici.",
   "entry": "index.html",
   "network": "bridge",
   "memory_mb": 384,
@@ -14,8 +14,8 @@
       "label": "Services",
       "type": "list",
       "item_label": "Service",
-      "max_items": 4,
-      "description": "Ajoute ton Sonarr et ton Radarr. L'adresse est celle que tu ouvres dans le navigateur, par exemple http://192.168.20.200:8989. La clé API se trouve dans Settings → General → Security.",
+      "max_items": 6,
+      "description": "Ajoute ton Sonarr, ton Radarr, ton Plex et ton SABnzbd. L'adresse est celle que tu ouvres dans le navigateur, par exemple http://192.168.20.200:8989.",
       "fields": [
         {
           "key": "kind",
@@ -24,7 +24,9 @@
           "default": "Sonarr",
           "choices": [
             "Sonarr",
-            "Radarr"
+            "Radarr",
+            "Plex",
+            "SABnzbd"
           ]
         },
         {
@@ -37,13 +39,13 @@
           "key": "url",
           "label": "Adresse",
           "type": "text",
-          "description": "Par exemple http://192.168.20.200:8989 ou http://nas.local:7878."
+          "description": "Par exemple http://192.168.20.200:8989 (Sonarr), :7878 (Radarr), :32400 (Plex), :8080 (SABnzbd)."
         },
         {
           "key": "key",
-          "label": "Clé API",
+          "label": "Clé API ou jeton",
           "type": "secret",
-          "description": "Settings → General → Security → API Key. Laisse vide après l'enregistrement pour garder la clé."
+          "description": "Sonarr/Radarr : Settings → General → Security. SABnzbd : Config → General → API Key. Plex : le jeton X-Plex-Token (support.plex.tv, « Finding an authentication token »). Laisse vide après l'enregistrement pour garder la clé."
         }
       ]
     },

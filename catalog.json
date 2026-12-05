@@ -26,6 +26,11 @@
       "id": "media",
       "name": "Médias",
       "path": "layouts/media"
+    },
+    {
+      "id": "guests",
+      "name": "Invités",
+      "path": "layouts/guests"
     }
   ]
 }

@@ -39,7 +39,11 @@ export function buildMedia(read,settings,{now,timezone}) {
   const upcoming=read.value.upcoming.filter(item=>Date.parse(item.at)>=time-3*3600000).slice(0,8)
     .map(item=>({...item,image:poster(item),when:when(item.at,now,timezone)}));
   const errors=Object.entries(read.value.errors || {}).map(([name,code])=>`${name} : ${problems[code] || 'indisponible'}`);
-  return {recent,upcoming,errors,updated:read.at && time-read.at>20*60000 ? `Mis à jour ${ago(read.at,time)}` : ''};
+  // Plex and SABnzbd: what is playing and downloading right now (only from the last refresh).
+  const fresh=read.at && time-read.at<15*60000;
+  const playing=fresh ? (read.value.playing || []).map(item=>({...item,line:[item.title,item.who && `par ${item.who}`,Number.isFinite(item.percent) && `${item.percent} %`,item.paused && 'en pause'].filter(Boolean).join(' · ')})) : [];
+  const downloads=fresh ? (read.value.downloads || []).flatMap(queue=>queue.items.map(item=>({...item,line:[item.title,Number.isFinite(item.percent) && `${item.percent} %`,queue.paused ? 'en pause' : item.left && item.left!=='0:00:00' && `reste ${item.left}`].filter(Boolean).join(' · ')}))).slice(0,3) : [];
+  return {recent,upcoming,playing,downloads,errors,updated:read.at && time-read.at>20*60000 ? `Mis à jour ${ago(read.at,time)}` : ''};
 }
 
 export function presentPage(snapshot,media) {

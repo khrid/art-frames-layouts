@@ -47,3 +47,9 @@ test('a narrow column gets the short word', () => {
 test('an all-day event keeps a short word in the time column', () => {
   assert.match(translateHtml('<div class="event-time"><span class="range-start">All day</span></div>'), />Journée</);
 });
+
+test('durations', () => {
+  assert.equal(t('1 hr'), '1 h');
+  assert.equal(t('2 hr 30 min'), '2 h 30 min');
+  assert.equal(t('3d 2h'), '3 j 2 h');
+});

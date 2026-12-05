@@ -29,6 +29,11 @@ const initial = (title: string) => (title || '?').trim().charAt(0).toUpperCase()
           <div class="words"><p class="when">{item.when}{item.ready && <span class="ready"> · prêt</span>}</p><p class="title">{item.title}</p><p class="detail">{item.detail}</p></div>
         </li>)}
       </ol> : <p class="empty">Rien de prévu ces prochains jours.</p>}
+      {(media.playing.length > 0 || media.downloads.length > 0) && <div class="now">
+        <p class="eyebrow">En ce moment</p>
+        {media.playing.map((item: any) => <p class="now-line"><span class="now-icon">▶</span>{item.line}</p>)}
+        {media.downloads.map((item: any) => <p class="now-line"><span class="now-icon">↓</span>{item.line}</p>)}
+      </div>}
       {(media.errors.length > 0 || media.updated) && <p class="status">{[...media.errors, media.updated].filter(Boolean).join(' · ')}</p>}
     </section>
     </>}
@@ -61,6 +66,10 @@ const initial = (title: string) => (title || '?').trim().charAt(0).toUpperCase()
   .upcoming .title { font-size: calc(var(--u) * 1.3); font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .upcoming .detail { font-size: calc(var(--u) * 1); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .empty { font-size: calc(var(--u) * 1.3); color: var(--muted); }
+  .now { margin-top: calc(var(--u) * 2); }
+  .now .eyebrow { margin-bottom: calc(var(--u) * .7); }
+  .now-line { font-size: calc(var(--u) * 1.05); line-height: 1.45; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .now-icon { color: var(--accent); display: inline-block; width: calc(var(--u) * 1.6); }
   .status { margin-top: calc(var(--u) * 1.2); font-size: calc(var(--u) * .9); color: var(--muted); }
   .message { grid-column: 1 / -1; align-self: center; max-width: calc(var(--u) * 60); }
   .message h1 { font-size: calc(var(--u) * 3); font-weight: 600; }

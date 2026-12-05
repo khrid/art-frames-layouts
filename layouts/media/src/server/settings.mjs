@@ -22,17 +22,21 @@ export function baseUrl(value) {
   if (!['http:','https:'].includes(url.protocol) || !url.hostname || url.username || url.password || url.search || url.hash) return '';
   return url.origin+url.pathname.replace(/\/+$/,'');
 }
-const key=value=>typeof value==='string' && /^[A-Za-z0-9]{20,64}$/.test(value.trim()) ? value.trim() : '';
+// Sonarr, Radarr and SABnzbd keys are 32 letters and digits; a Plex token is about 20 with - and _.
+const key=(value,kind)=>{
+  const text=typeof value==='string' ? value.trim() : '';
+  return (kind==='plex' ? /^[A-Za-z0-9_-]{10,64}$/ : /^[A-Za-z0-9]{20,64}$/).test(text) ? text : '';
+};
 
 export const counts=['2','4','6'];
 export const horizons=['3','7','14'];
-export const kinds={Sonarr:'sonarr',Radarr:'radarr'};
-// Defaults match layout.json. Each row of "services" is a Sonarr or Radarr with its address and API key.
+export const kinds={Sonarr:'sonarr',Radarr:'radarr',Plex:'plex',SABnzbd:'sabnzbd'};
+// Defaults match layout.json. Each row of "services" is a Sonarr, Radarr, Plex or SABnzbd with its address and key.
 export function mediaSettings(config={}) {
   const rows=Array.isArray(config.services) ? config.services.filter(row=>row && typeof row==='object') : [];
   const services=[];
-  for (const row of rows.slice(0,4)) {
-    const kind=kinds[row.kind],url=baseUrl(row.url),apiKey=key(row.key);
+  for (const row of rows.slice(0,6)) {
+    const kind=kinds[row.kind],url=baseUrl(row.url),apiKey=key(row.key,kind);
     const id=typeof row.id==='string' && /^[a-z0-9-]{1,64}$/.test(row.id) ? row.id : `${kind}-${services.length}`;
     if (kind && url && apiKey) services.push({id,kind,url,key:apiKey,name:typeof row.name==='string' && row.name.trim() ? row.name.trim().slice(0,40) : row.kind});
   }

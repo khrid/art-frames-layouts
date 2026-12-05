@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "guests",
+  "name": "Invités",
+  "description": "Un message de bienvenue avec le nom du Wi-Fi invités, son mot de passe et un QR code que les téléphones lisent pour se connecter. Vue propre au fork, sans réseau.",
+  "entry": "index.html",
+  "network": "none",
+  "memory_mb": 256,
+  "artwork": true,
+  "settings": [
+    {"key": "title", "label": "Titre", "type": "text", "default": "Bienvenue"},
+    {"key": "message", "label": "Message (facultatif)", "type": "text", "description": "Par exemple « Fais comme chez toi ! »."},
+    {"key": "ssid", "label": "Nom du réseau Wi-Fi", "type": "text", "description": "Exactement comme il apparaît sur les téléphones, majuscules comprises."},
+    {"key": "password", "label": "Mot de passe Wi-Fi", "type": "secret", "description": "Il est dans le QR code. Laisse vide après l'enregistrement pour garder le mot de passe."},
+    {"key": "security", "label": "Sécurité", "type": "choice", "default": "WPA/WPA2/WPA3", "choices": ["WPA/WPA2/WPA3", "WEP", "Aucune (réseau ouvert)"]},
+    {"key": "show_password", "label": "Afficher aussi le mot de passe en clair", "type": "checkbox", "default": true, "description": "Pour les appareils sans appareil photo. Sinon, seul le QR code le contient."},
+    {"key": "hidden", "label": "Réseau masqué", "type": "checkbox", "default": false}
+  ],
+  "display_settings": [
+    {"key": "show_art", "type": "boolean", "default": true, "label": "Afficher l'œuvre en fond", "description": "Sinon, la carte s'affiche sur un fond sombre uni.", "badge": "Œuvre en fond"}
+  ]
+}

@@ -119,6 +119,14 @@ export function legendLines(names:string[],width:number) {
   }
   return lines;
 }
+// Fork: today's birthdays, from event titles in any calendar ("Anniversaire de Lucie", "Birthday", 🎂).
+export const BIRTHDAY=/anniv|birthday|geburtstag|compleanno|🎂/i;
+export function birthdays(days:any[],today:string) {
+  const titles=(days || []).filter((day:any)=>day?.date===today).flatMap((day:any)=>day.events || [])
+    .map((event:any)=>String(event?.title || '').trim()).filter((title:string)=>title && BIRTHDAY.test(title));
+  return [...new Set(titles)].slice(0,3).map((title:string)=>title.replace(/🎂\s*/gu,'').replace(/\s+/g,' ').slice(0,60));
+}
+
 export function dashboardView(snapshot: Record<string, any>, {timeline='grouped'}: {timeline?: string} = {}) {
   const chronological=timeline==='chronological';
   const plan = snapshot.planner?.plan;
@@ -215,6 +223,7 @@ export function dashboardView(snapshot: Record<string, any>, {timeline='grouped'
     date: weekend ? `${format(days[0].date)} – ${format(days[1].date)}` : format(days[0].date),
     heading: weekend ? 'This weekend' : new Date(snapshot.now).toLocaleDateString('en-US',{weekday:'long',timeZone:snapshot.timezone || 'UTC'}),
     calendars: plan?.calendars || Array.from(calendars, ([name,color])=>({name,color})),
+    birthdays: birthdays(days,today),
   };
 }
 export function weatherView(weather: any) {

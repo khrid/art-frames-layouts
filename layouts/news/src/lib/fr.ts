@@ -74,7 +74,9 @@ const months: Record<string, string> = {
 
 const patterns: Array<[string, string]> = [
   ['{a:n} min ago', 'il y a {a} min'], ['{a:n} hr ago', 'il y a {a} h'], ['{a:n} days ago', 'il y a {a} jours'],
-  ['{a:n} min', '{a} min'],
+  ['{a:n} min', '{a} min'], ['{a:n} hr', '{a} h'], ['{a:n} hr {b:n} min', '{a} h {b} min'],
+  ['{a:n}d', '{a} j'], ['{a:n}d {b:n}h', '{a} j {b} h'], ['{a:n}d {b:n}h {c:n}m', '{a} j {b} h {c} min'], ['{a:n}d {b:n}m', '{a} j {b} min'],
+  ['Duration: {a}', 'Durée : {a}'],
   ['Updated {a}', 'Mis à jour {a}'], ['Forecast updated {a}', 'Prévisions mises à jour {a}'],
   ['{a} couldn’t load', '{a} : chargement impossible'], ['{a} couldn’t refresh. {b}', '{a} : actualisation impossible. {b}'],
   ['{a} couldn’t refresh', '{a} : actualisation impossible'], ['{a} couldn’t sync', '{a} : synchronisation impossible'],
@@ -84,7 +86,7 @@ const patterns: Array<[string, string]> = [
   ['Couldn’t refresh. {a}', 'Actualisation impossible. {a}'],
   ['Calendar {a} is unavailable', 'L’agenda {a} est indisponible'], ['Calendar {a}', 'Agenda {a}'],
   ['Highest chance around {a}', 'Risque maximal vers {a}'], ['{a} earlier', '{a} plus tôt'], ['{a} later', '{a} plus tard'],
-  ['Duration: {a}', 'Durée : {a}'], ['{a} – {b}', '{a} – {b}'],
+  ['{a} – {b}', '{a} – {b}'],
   ['{a}, {b}', '{a}, {b}'],
 ];
 
