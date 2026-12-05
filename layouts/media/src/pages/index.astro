@@ -7,7 +7,7 @@ const initial = (title: string) => (title || '?').trim().charAt(0).toUpperCase()
 ---
 <Frame title="Médias" serverRendered>
 <div id="screen" class:list={{ plain: !page.art }}>
-  {page.art && <img id="art" src={page.art.image} alt="" />}
+  {page.art && <><img id="art" src={page.art.image} alt="" /><div id="shade"></div></>}
   <main id="content">
     {media.message ? <section class="message"><p class="eyebrow">Médias</p><h1>{media.message.title}</h1><p>{media.message.detail}</p></section> : <>
     <section class="recent">
@@ -43,7 +43,8 @@ const initial = (title: string) => (title || '?').trim().charAt(0).toUpperCase()
 <style>
   :global(body) { --u: min(1vw, calc(1vh * 16 / 9)); --ink: #f3f1ea; --muted: #c9c6bb; --accent: #e3c58a; --line: rgba(255,255,255,.18); background: #121416; color: var(--ink); display: grid; place-items: center; }
   #screen { position: relative; width: calc(var(--u) * 100); height: calc(var(--u) * 56.25); overflow: hidden; background: radial-gradient(120% 90% at 20% 10%, #24282c 0%, #16181b 55%, #0e0f11 100%); }
-  #art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.35) blur(calc(var(--u) * .3)); transform: scale(1.03); }
+  #art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #shade { position: absolute; inset: 0; background: rgba(9, 11, 13, .66); }
   #content { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr calc(var(--u) * 30); gap: calc(var(--u) * 3.5); padding: calc(var(--u) * 4) calc(var(--u) * 4.5); }
   h1, p, ol { margin: 0; } ol { list-style: none; padding: 0; }
   .eyebrow { font-size: calc(var(--u) * .95); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: calc(var(--u) * 1.4); }

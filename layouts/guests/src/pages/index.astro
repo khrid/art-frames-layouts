@@ -6,7 +6,7 @@ const guest = page.guest;
 ---
 <Frame title="Invités" serverRendered>
 <div id="screen" class:list={{ plain: !page.art }}>
-  {page.art && <img id="art" src={page.art.image} alt="" />}
+  {page.art && <><img id="art" src={page.art.image} alt="" /><div id="shade"></div></>}
   <main id="card">
     {guest.ready ? <>
       <div class="words">
@@ -27,7 +27,8 @@ const guest = page.guest;
 <style>
   :global(body) { --u: min(1vw, calc(1vh * 16 / 9)); --ink: #1b1c1e; --muted: #5d6066; --accent: #9a6b1f; background: #121416; display: grid; place-items: center; }
   #screen { position: relative; width: calc(var(--u) * 100); height: calc(var(--u) * 56.25); overflow: hidden; display: grid; place-items: center; background: radial-gradient(120% 90% at 20% 10%, #2a2e33 0%, #16181b 60%, #0e0f11 100%); }
-  #art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
+  #art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #shade { position: absolute; inset: 0; background: rgba(9, 11, 13, .45); }
   #card { position: relative; display: flex; align-items: center; gap: calc(var(--u) * 5); padding: calc(var(--u) * 4) calc(var(--u) * 4.5); border-radius: calc(var(--u) * 1.6); background: rgba(250, 248, 243, .94); color: var(--ink); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(0,0,0,.45); max-width: calc(var(--u) * 84); }
   h1, p, dl, dd { margin: 0; }
   .eyebrow { font-size: calc(var(--u) * 1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }

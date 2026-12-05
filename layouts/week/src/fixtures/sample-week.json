@@ -1,0 +1,9 @@
+[
+  [{"all_day":true,"time":"All day","title":"Anniversaire de Mamie"},{"all_day":false,"time":"07:45 – 08:15","title":"Crèche"},{"all_day":false,"time":"12:00 – 13:00","title":"Dîner chez les grands-parents"},{"all_day":false,"time":"18:30 – 19:30","title":"Piscine"}],
+  [{"all_day":false,"time":"08:00 – 11:30","title":"École"},{"all_day":false,"time":"16:30 – 17:30","title":"Judo"}],
+  [{"all_day":true,"time":"All day","title":"Congé"},{"all_day":false,"time":"09:00 – 10:00","title":"Pédiatre"},{"all_day":false,"time":"14:00 – 16:00","title":"Atelier bricolage à la ludothèque de Martigny"}],
+  [{"all_day":false,"time":"08:00 – 11:30","title":"École"},{"all_day":false,"time":"19:00 – 21:00","title":"Cours du soir"}],
+  [{"all_day":false,"time":"17:00 – 18:00","title":"Courses Migros"},{"all_day":false,"time":"19:30 – 23:00","title":"Soirée raclette avec les voisins"}],
+  [{"all_day":true,"time":"All day","title":"Week-end à Verbier"},{"all_day":false,"time":"10:00 – 12:00","title":"Ski"}],
+  []
+]

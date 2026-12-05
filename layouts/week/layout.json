@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "week",
+  "name": "Semaine",
+  "description": "L'agenda de la famille sur la semaine, une colonne par jour, par-dessus l'œuvre du jour. Reprend les agendas du tableau de bord du matin. Vue propre au fork.",
+  "entry": "index.html",
+  "network": "bridge",
+  "memory_mb": 384,
+  "artwork": true,
+  "settings": [
+    {
+      "key": "start",
+      "label": "Première colonne",
+      "type": "choice",
+      "default": "Aujourd'hui",
+      "choices": [
+        "Aujourd'hui",
+        "Lundi"
+      ],
+      "description": "« Lundi » affiche la semaine en cours, jours passés en grisé."
+    },
+    {
+      "key": "days",
+      "label": "Nombre de jours",
+      "type": "choice",
+      "default": "7 jours",
+      "choices": [
+        "7 jours",
+        "5 jours"
+      ]
+    },
+    {
+      "key": "calendars",
+      "label": "Agendas (facultatif)",
+      "type": "list",
+      "item_label": "Agenda",
+      "max_items": 8,
+      "description": "Laisse vide pour reprendre les agendas du tableau de bord du matin. Si tu en ajoutes ici, seuls ceux-ci s'affichent.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Title (optional)",
+          "type": "text",
+          "description": "Leave blank to use the name from the iCal feed."
+        },
+        {
+          "key": "url",
+          "label": "Private iCal link",
+          "type": "secret",
+          "description": "Google Calendar → Settings → Integrate calendar → Secret address in iCal format. Leave blank after saving to keep the existing link."
+        },
+        {
+          "key": "color",
+          "label": "Color",
+          "type": "color",
+          "default": "#af2842"
+        }
+      ]
+    }
+  ],
+  "display_settings": [
+    {
+      "key": "show_art",
+      "type": "boolean",
+      "default": true,
+      "label": "Afficher l'œuvre en fond",
+      "description": "Sinon, la semaine s'affiche sur un fond sombre uni.",
+      "badge": "Œuvre en fond"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 // Run `node scripts/sync-fr.mjs` after editing shared/fr.ts; --check fails when a copy differs.
 import fs from 'node:fs';
 const source = fs.readFileSync(new URL('../shared/fr.ts', import.meta.url), 'utf8');
-const layouts = ['morning', 'news', 'weather', 'photos', 'media', 'guests'];
+const layouts = ['morning', 'news', 'weather', 'photos', 'media', 'guests', 'week'];
 let stale = [];
 for (const layout of layouts) {
   const target = new URL(`../layouts/${layout}/src/lib/fr.ts`, import.meta.url);
